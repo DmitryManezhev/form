@@ -1,0 +1,831 @@
+/* =================================================================
+   CONSULTATION FORM - STYLES
+   Стили для формы консультации
+   ================================================================= */
+
+/* ----- БАЗОВЫЕ ПЕРЕМЕННЫЕ ----- */
+:root {
+    --consultation-primary: #18BB44;
+    --consultation-text: #001424;
+    --consultation-bg: #ffffff;
+    --consultation-border: #000000;
+    --consultation-shadow: rgba(0, 0, 0, 0.25);
+    --consultation-input-bg: rgba(79, 79, 79, 0.1);
+    --consultation-transition: all 0.3s ease;
+}
+
+/* ----- ОРГАНИЧЕСКИЙ ФОН ----- */
+.consultation {
+    position: relative;
+}
+
+.organic-background {
+    position: absolute;
+    inset: 0;
+    margin-bottom: 100px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.blob-svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+}
+
+.blob-svg path {
+    transition: opacity 0.3s ease;
+}
+
+/* Слои для глубины */
+.blob-layer-1 {
+    transform: scale(0.7) translate(15%, 8%);
+    opacity: 0.6;
+}
+
+.blob-layer-2 {
+    transform: scale(1.1) translate(-8%, 12%);
+    opacity: 0.5;
+}
+
+/* ----- ОСНОВНОЙ КОНТЕЙНЕР ФОРМЫ ----- */
+#consultation {
+    background: var(--consultation-bg);
+    border-radius: 0.5rem;
+    box-shadow: 4px 4px 9.9px 0px var(--consultation-shadow);
+    padding: 3rem 0;
+}
+
+#consultation .consultation__block {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 50rem;
+    position: relative;
+    z-index: 10;
+    transform: translateZ(0);
+    backdrop-filter: blur(50px);
+    gap: 3rem;
+}
+
+#consultation .consultation__block:before {
+    pointer-events: none;
+    content: "";
+    background-color: transparent;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 182px;
+    opacity: 0.2;
+    top: 0;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+/* ----- ЗАГОЛОВОК И ОПИСАНИЕ ----- */
+#consultation .consultation__right {
+    flex-basis: 25rem;
+    padding: 0 1.38rem 0 4.38rem;
+}
+
+#consultation .consultation__title {
+    color: var(--consultation-text);
+    font-family: Rubik, sans-serif;
+    font-size: 3.75rem;
+    font-style: normal;
+    font-weight: 800;
+    line-height: 4rem;
+    letter-spacing: -0.0125rem;
+    margin-bottom: 1rem;
+}
+
+#consultation .consultation__text {
+    color: var(--consultation-text);
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.75rem;
+    letter-spacing: -0.0125rem;
+}
+
+/* ----- ФОРМА ----- */
+#consultation .consultation__form {
+    flex-basis: 50%;
+    padding: 0 1.38rem 0 0;
+}
+
+/* ----- СЕТКА ПОЛЕЙ ФОРМЫ ----- */
+#consultation .consultation__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(auto-fit, auto);
+    gap: 1.5rem 1rem;
+    margin-bottom: 2rem;
+}
+
+/* Полное занятие ширины для некоторых полей */
+#consultation .consultation__grid .form-group[data-sid="NAME"],
+#consultation .consultation__grid .form-group[data-sid="PERSONAL"],
+#consultation .consultation__grid .form-group[data-sid="COMMENT"],
+#consultation .consultation__grid .captcha-row {
+    grid-column: 1 / -1;
+}
+
+/* ----- ПОЛЯ ФОРМЫ ----- */
+#consultation .form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+#consultation .consultation__label,
+#consultation label {
+    color: var(--consultation-text);
+    font-family: Rubik, sans-serif;
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    letter-spacing: -0.0125rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+#consultation .required-star,
+#consultation .form .star {
+    color: var(--consultation-text);
+    margin-left: 0.25rem;
+}
+
+#consultation input[type="text"],
+#consultation input[type="tel"],
+#consultation input[type="email"],
+#consultation textarea,
+#consultation select {
+    color: var(--consultation-text);
+    padding: 0.75rem 1rem;
+    border-radius: 5.1875rem;
+    line-height: 2rem;
+    border: 1px solid var(--consultation-border);
+    background: var(--consultation-input-bg);
+    backdrop-filter: blur(10px);
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 1rem;
+    transition: var(--consultation-transition);
+    width: 100%;
+}
+
+#consultation textarea {
+    border-radius: 1rem;
+    min-height: 100px;
+    resize: vertical;
+}
+
+#consultation select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='%23001424' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+}
+
+#consultation input:focus,
+#consultation textarea:focus,
+#consultation select:focus {
+    outline: none;
+    border-color: var(--consultation-primary);
+    box-shadow: 0 0 0 3px rgba(24, 187, 68, 0.1);
+}
+
+#consultation input:hover,
+#consultation textarea:hover,
+#consultation select:hover {
+    border-color: var(--consultation-primary);
+}
+
+/* Состояние ошибки */
+#consultation .form-group.error input,
+#consultation .form-group.error textarea,
+#consultation .form-group.error select {
+    border-color: #dc3545;
+}
+
+#consultation .error-message,
+#consultation label.error {
+    color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+/* ----- КАПЧА ----- */
+#consultation .captcha-row {
+    margin-top: 1rem;
+}
+
+#consultation .capcha__line {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+#consultation .captcha_image {
+    position: relative;
+}
+
+#consultation .captcha_image img {
+    border-radius: 0.5rem;
+    border: 1px solid var(--consultation-border);
+}
+
+#consultation .captcha_reload,
+#consultation .refresh {
+    margin-top: 0.5rem;
+}
+
+#consultation .form .refresh a,
+#consultation .form .refresh a:hover {
+    color: var(--consultation-text);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+#consultation .captcha_input {
+    flex: 1;
+}
+
+#consultation .captcha_input input {
+    width: 100%;
+}
+
+/* ----- ФУТЕР ФОРМЫ ----- */
+#consultation .form-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+#consultation .form-footer__submit {
+    display: flex;
+    justify-content: center;
+}
+
+#consultation .btn.btn-form {
+    background: var(--consultation-primary);
+    color: white;
+    border: 0;
+    border-radius: 1.5625rem;
+    padding: 0.875rem 3rem;
+    font-family: Rubik, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01875rem;
+    cursor: pointer;
+    transition: var(--consultation-transition);
+    min-width: 200px;
+}
+
+#consultation .btn.btn-form:hover {
+    background: #15a03a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(24, 187, 68, 0.3);
+}
+
+#consultation .btn.btn-form:active {
+    transform: translateY(0);
+}
+
+#consultation .btn.btn-form:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ----- ЧЕКБОКС ЛИЦЕНЗИИ ----- */
+#consultation .licence_block {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+#consultation .form-checkbox-wrapper {
+    display: inline-block;
+    max-width: 500px;
+}
+
+/* Визуальный чекбокс */
+#consultation .form-checkbox-visual {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    color: var(--consultation-text);
+    line-height: 1.4;
+}
+
+#consultation .checkbox-icon {
+    margin-top: 0.2rem;
+    cursor: pointer;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    flex-shrink: 0;
+    border: 2px solid var(--consultation-border);
+    border-radius: 4px;
+    background: #fff;
+    position: relative;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+#consultation .checkbox-icon:hover {
+    border-color: var(--consultation-primary);
+    box-shadow: 0 0 0 3px rgba(24, 187, 68, 0.1);
+}
+
+/* Галочка внутри чекбокса */
+#consultation .checkbox-icon.checked {
+    background-color: var(--consultation-primary);
+    border-color: var(--consultation-primary);
+}
+
+#consultation .checkbox-icon.checked::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 6px;
+    height: 11px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+#consultation .form-checkbox-text {
+    flex: 1;
+}
+
+#consultation .form-checkbox-text a {
+    color: var(--consultation-primary);
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+#consultation .form-checkbox-text a:hover {
+    color: #15a03a;
+}
+
+/* ----- СООБЩЕНИЕ ОБ УСПЕХЕ ----- */
+#consultation .form-send {
+    padding: 3rem 2rem;
+    text-align: center;
+}
+
+#consultation .form-send__icon {
+    margin-bottom: 1.5rem;
+}
+
+#consultation .form-send__info-title {
+    color: var(--consultation-text);
+    font-family: Rubik, sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+#consultation .form-send__info-text {
+    color: var(--consultation-text);
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+/* ----- СООБЩЕНИЕ ОБ ОШИБКЕ ----- */
+#consultation .form-error {
+    padding: 1rem;
+    background: #f8d7da;
+    border: 1px solid #f5c2c7;
+    border-radius: 0.5rem;
+    color: #842029;
+    grid-column: 1 / -1;
+}
+
+/* ----- АДАПТИВНОСТЬ ДЛЯ ПЛАНШЕТОВ ----- */
+@media (max-width: 1200px) {
+    #consultation .consultation__block {
+        flex-direction: column;
+        align-items: center;
+        min-height: auto;
+    }
+
+    #consultation .consultation__right {
+        flex-basis: auto;
+        padding: 0 2rem;
+        text-align: center;
+    }
+
+    #consultation .consultation__form {
+        flex-basis: auto;
+        width: 100%;
+        max-width: 700px;
+        padding: 0 2rem;
+    }
+
+    #consultation .consultation__title {
+        font-size: 2.5rem;
+        line-height: 2.75rem;
+    }
+}
+
+/* ----- АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ ----- */
+@media (max-width: 768px) {
+    .organic-background {
+        margin-bottom: 50px;
+    }
+
+    #consultation {
+        padding: 2rem 0;
+    }
+
+    #consultation .consultation__block {
+        gap: 2rem;
+    }
+
+    #consultation .consultation__right {
+        padding: 0 1.5rem;
+    }
+
+    #consultation .consultation__title {
+        font-size: 2rem;
+        line-height: 2.2rem;
+    }
+
+    #consultation .consultation__text {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #consultation .consultation__form {
+        padding: 0 1.5rem;
+    }
+
+    /* Одна колонка на мобильных */
+    #consultation .consultation__grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    #consultation .consultation__label,
+    #consultation label {
+        font-size: 1rem;
+    }
+
+    #consultation input[type="text"],
+    #consultation input[type="tel"],
+    #consultation input[type="email"],
+    #consultation textarea,
+    #consultation select {
+        font-size: 0.9375rem;
+        padding: 0.625rem 0.875rem;
+    }
+
+    #consultation .btn.btn-form {
+        font-size: 1.125rem;
+        padding: 0.75rem 2rem;
+        width: 100%;
+    }
+
+    #consultation .capcha__line {
+        flex-direction: column;
+    }
+
+    #consultation .captcha_input input {
+        width: 100%;
+    }
+
+    #consultation .form-checkbox__label {
+        font-size: 0.8125rem;
+    }
+
+    #consultation .form-send {
+        padding: 2rem 1rem;
+    }
+
+    #consultation .form-send__info-title {
+        font-size: 1.5rem;
+    }
+
+    #consultation .form-send__info-text {
+        font-size: 1rem;
+    }
+
+    /* Отключение hover-эффектов на мобильных */
+    #consultation input:hover,
+    #consultation textarea:hover,
+    #consultation select:hover,
+    #consultation .btn.btn-form:hover {
+        transform: none;
+        box-shadow: none;
+    }
+}
+
+/* ----- ДОПОЛНИТЕЛЬНЫЕ УТИЛИТЫ ----- */
+#consultation .flexbox {
+    display: flex;
+}
+
+#consultation .flexbox--direction-column {
+    flex-direction: column;
+}
+
+#consultation .flexbox--align-center {
+    align-items: center;
+}
+
+#consultation .flex-grow-1 {
+    flex-grow: 1;
+}
+
+/* Скрытие системных сообщений */
+#consultation font[color="red"] {
+    display: none;
+}
+
+/* Для загрузки файлов */
+#consultation .uploader {
+    position: relative;
+}
+
+#consultation .uploader.files_add {
+    border-color: var(--consultation-primary);
+}
+
+#consultation input[type="file"] {
+    opacity: 0;
+    position: absolute;
+    pointer-events: none;
+}
+
+/* =================================================================
+   МОДАЛЬНОЕ ОКНО ЛИЦЕНЗИИ
+   ================================================================= */
+
+.license-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.license-modal.show {
+    display: flex !important;
+}
+
+.license-modal__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+}
+
+.license-modal__content {
+    position: relative;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    background: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    z-index: 1;
+}
+
+.license-modal__header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.license-modal__title {
+    font-family: Rubik, sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--consultation-text);
+    margin: 0;
+}
+
+.license-modal__close {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    line-height: 1;
+    color: #999;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--consultation-transition);
+    border-radius: 50%;
+}
+
+.license-modal__close:hover {
+    color: #333;
+    background: #f0f0f0;
+}
+
+.license-modal__body {
+    padding: 2rem;
+    overflow-y: auto;
+    flex: 1;
+    max-height: calc(90vh - 200px);
+}
+
+.license-modal__body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.license-modal__body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.license-modal__body::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+.license-modal__body::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.license-modal__text {
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #333;
+}
+
+.license-modal__text h1,
+.license-modal__text h2,
+.license-modal__text h3 {
+    font-family: Rubik, sans-serif;
+    color: var(--consultation-text);
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.license-modal__text h1 {
+    font-size: 1.75rem;
+}
+
+.license-modal__text h2 {
+    font-size: 1.5rem;
+}
+
+.license-modal__text h3 {
+    font-size: 1.25rem;
+}
+
+.license-modal__text p {
+    margin-bottom: 1rem;
+}
+
+.license-modal__text ul,
+.license-modal__text ol {
+    margin-bottom: 1rem;
+    padding-left: 2rem;
+}
+
+.license-modal__text li {
+    margin-bottom: 0.5rem;
+}
+
+.license-modal__footer {
+    padding: 1.5rem 2rem;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    background: #f8f8f8;
+}
+
+.license-modal__footer .btn {
+    padding: 0.875rem 2.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-family: Rubik, sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--consultation-transition);
+    text-transform: none;
+    line-height: 1;
+}
+
+.license-modal__footer .btn-accept {
+    background: var(--consultation-primary);
+    color: white;
+    box-shadow: 0 2px 4px rgba(24, 187, 68, 0.2);
+}
+
+.license-modal__footer .btn-accept:hover:not(:disabled) {
+    background: #15a03a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(24, 187, 68, 0.4);
+}
+
+.license-modal__footer .btn-accept:disabled {
+    background: #ccc;
+    color: #666;
+    cursor: not-allowed;
+    opacity: 0.6;
+    box-shadow: none;
+}
+
+.license-modal__footer .btn-decline {
+    background: #6c757d;
+    color: white;
+    box-shadow: 0 2px 4px rgba(108, 117, 125, 0.2);
+}
+
+.license-modal__footer .btn-decline:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.4);
+}
+
+/* Ссылка на лицензию */
+#consultation .license-link {
+    color: var(--consultation-primary);
+    text-decoration: underline;
+    cursor: pointer;
+    transition: var(--consultation-transition);
+}
+
+#consultation .license-link:hover {
+    color: #15a03a;
+}
+
+/* Кнопка отправки в заблокированном состоянии */
+#consultation .btn.btn-form:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    opacity: 0.6;
+}
+
+/* ----- АДАПТИВНОСТЬ МОДАЛЬНОГО ОКНА ----- */
+@media (max-width: 768px) {
+    .license-modal__content {
+        width: 95%;
+        max-height: 95vh;
+        border-radius: 0.75rem;
+    }
+
+    .license-modal__header {
+        padding: 1rem 1.5rem;
+    }
+
+    .license-modal__title {
+        font-size: 1.35rem;
+    }
+
+    .license-modal__body {
+        padding: 1.5rem;
+        max-height: calc(95vh - 180px);
+    }
+
+    .license-modal__text {
+        font-size: 0.9375rem;
+    }
+
+    .license-modal__footer {
+        padding: 1rem 1.5rem;
+        flex-direction: column;
+    }
+
+    .license-modal__footer .btn {
+        width: 100%;
+        padding: 0.875rem 1.5rem;
+    }
+}
+
